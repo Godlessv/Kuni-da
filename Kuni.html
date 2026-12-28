@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>У меня к тебе вопрос</title>
+<style>
+:root{color-scheme:light dark;--bg:#ffd9e2;--ink:#4a0d2b;--accent:#d6195e;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#35091f;--ink:#ffe3ea;--accent:#ff5c93;--on:#35091f}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:32px;padding:24px;background:var(--bg);color:var(--ink);font-family:Georgia,serif;text-align:center}
+h1{margin:0;font-size:clamp(2.6rem,13vw,5rem);line-height:1.05;font-style:italic;max-width:9em}
+div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button{font:inherit;font-size:1.2rem;padding:14px 32px;border-radius:99px;border:2px solid var(--accent);background:none;color:var(--ink);cursor:pointer}
+button.yes{background:var(--accent);color:var(--on)}
+p{margin:0;font-size:1.3rem;min-height:3em;max-width:18em}
+.no{background:var(--bg);transition:left .2s,top .2s}
+button.yes.big{position:fixed;inset:6vh 5vw;border-radius:40px;font-size:22vw;z-index:2}
+small{position:fixed;bottom:10px;left:0;right:0;font-size:.8rem;opacity:.75}
+</style>
+</head>
+<body>
+<h1>Сядешь мне на лицо?</h1>
+<div>
+  <button class="yes" data-a="Отличный выбор 😏 Скинь мне скрин, и я освобожу вечер.">Да 😏</button>
+  <button class="no">Не сегодня</button>
+</div>
+<p aria-live="polite"></p>
+<small>Это шутка: настоящее «нет» тоже принимается.</small>
+<script>
+const out=document.querySelector('p'),yes=document.querySelector('.yes'),no=document.querySelector('.no');
+let n=0;
+function run(e){
+  e.preventDefault();
+  if(++n>=7){no.remove();yes.classList.add('big');return}
+  const w=no.offsetWidth,h=no.offsetHeight;
+  document.body.appendChild(no);
+  no.style.position='fixed';no.style.zIndex=3;
+  no.style.left=12+Math.random()*(innerWidth-w-24)+'px';
+  no.style.top=12+Math.random()*(innerHeight-h-60)+'px';
+  yes.style.fontSize=1.2+n*.6+'rem';
+  yes.style.padding=14+n*8+'px '+(32+n*6)+'px';
+}
+no.addEventListener('pointerdown',run);
+no.addEventListener('click',e=>{if(e.detail===0)run(e)});
+yes.onclick=()=>{out.textContent=yes.dataset.a;yes.classList.remove('big');yes.style.cssText='';no.remove()};
+</script>
+</body>
+</html>
